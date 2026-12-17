@@ -49,6 +49,14 @@
       <a-input v-model:value="formState.version" />
     </a-form-item>
 
+    <a-form-item label="协议环境" name="channel">
+      <a-select v-model:value="formState.channel">
+        <a-select-option :value="0">全部</a-select-option>
+        <a-select-option value="h5">H5</a-select-option>
+        <a-select-option value="weapp">微信</a-select-option>
+      </a-select>
+    </a-form-item>
+
     <a-form-item :wrapper-col="{ offset: 7, span: 17 }">
       <a-button type="primary" html-type="submit">提交</a-button>
       <a-button type="default" class="ml-2" @click="resetForm()">
@@ -72,6 +80,7 @@ const formState = ref<FormState>({
   ag_prod_name: "",
   description: "",
   version: "",
+  channel: 0,
 });
 
 defineExpose({

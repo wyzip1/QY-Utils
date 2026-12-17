@@ -6,6 +6,8 @@ export interface FormState {
   description?: string;
   version?: string;
   biz_type: string;
+  // 协议环境：0=全部，h5=H5，weapp=微信
+  channel?: number | string;
 }
 
 export interface WangEditorInstance {

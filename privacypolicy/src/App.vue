@@ -67,13 +67,16 @@ const getRichText = () =>
   })[activeTab.value];
 
 function getPrivacyParams(data: FormState) {
-  return {
+  const params: Record<string, any> = {
     ag_prod_name: data.ag_prod_name,
     rich_text: getRichText(),
     description: data.description,
     version: data.version,
     biz_type: data.biz_type,
   };
+  // 协议环境：选择「全部」(0) 时不传 channel，选择其它环境时按选择值传入
+  if (data.channel) params.channel = data.channel;
+  return params;
 }
 
 async function onSubmit(data: FormState) {
