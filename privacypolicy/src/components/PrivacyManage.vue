@@ -5,7 +5,7 @@
       <a-popconfirm
         title="确定清空所有缓存数据么？"
         placement="topRight"
-        @confirm="localState.clear()"
+        @confirm="clearCache"
       >
         <a-button type="primary" danger>清空缓存</a-button>
       </a-popconfirm>
@@ -74,13 +74,33 @@ onMounted(() => {
     localState.state.codeList = {};
     localState.setState(localState.state);
   }
-  updateCodeData();
-  selectKdtId.value = localState.state.selectKdtId || kdtIdList.value[0];
+  reloadFromLocalState();
 });
 
 function updateCodeData() {
-  codeList.value = localState.state.codeList;
+  codeList.value = localState.state.codeList || {};
   kdtIdList.value = Object.keys(codeList.value);
+}
+
+/** 从 localState 重新读取协议缓存/店铺选择（供导入数据、清空缓存后刷新界面）。 */
+function reloadFromLocalState() {
+  updateCodeData();
+  const keys = kdtIdList.value;
+  const wanted = localState.state.selectKdtId;
+  const next =
+    typeof wanted === "string" && keys.includes(wanted)
+      ? wanted
+      : keys[0] || "";
+  selectKdtId.value = next;
+  if (next) {
+    localState.setState((data) => (data.selectKdtId = next));
+  }
+}
+
+function clearCache() {
+  localState.clear();
+  selectKdtId.value = "";
+  updateCodeData();
 }
 
 function changeSelectKdtId(kdtId: string) {
@@ -130,6 +150,7 @@ function pushCode(grant_id: string, data: any) {
 
 defineExpose({
   pushCode,
+  reload: reloadFromLocalState,
 });
 </script>
 

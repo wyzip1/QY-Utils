@@ -10,8 +10,9 @@ export interface FormState {
   channel?: number | string;
 }
 
-export interface WangEditorInstance {
+export interface RichTextEditorInstance {
   valueHtml?: string;
+  getHtml: () => string;
   isEmpty: () => boolean;
   setHtml: (html: string) => void;
 }
